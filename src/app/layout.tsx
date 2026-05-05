@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, DM_Sans } from "next/font/google";
+import { Barlow_Condensed, Black_Ops_One, DM_Sans } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -22,20 +22,27 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-// export const metadata: Metadata = {
-//   title: "KRAVVY — Own Your Vibe",
-//   description: "Dark streetwear for those who move different. Edgy graphics, premium quality, unapologetic style.",
-//   keywords: ["streetwear", "dark fashion", "graphic tees", "urban clothing", "kravvy"],
-//   openGraph: {
-//     title: "KRAVVY — Own Your Vibe",
-//     description: "Dark streetwear for those who move different.",
-//     type: "website",
-//   },
-// };
+const blackOpsOne = Black_Ops_One({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-black-ops-one",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "KRAVVY — Own Your Vibe",
+  description: "Dark streetwear for those who move different. Edgy graphics, premium quality, unapologetic style.",
+  keywords: ["streetwear", "dark fashion", "graphic tees", "urban clothing", "kravvy"],
+  openGraph: {
+    title: "KRAVVY — Own Your Vibe",
+    description: "Dark streetwear for those who move different.",
+    type: "website",
+  },
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${barlowCondensed.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${barlowCondensed.variable} ${dmSans.variable} ${blackOpsOne.variable}`}>
       <body className="antialiased noise">
         <Script src="https://checkout.razorpay.com/v1/checkout.js" />
         <AnnouncementBar />

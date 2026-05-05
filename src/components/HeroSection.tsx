@@ -5,51 +5,51 @@ import Image from "next/image";
 
 export function HeroSection() {
   return (
-    <section
-      className="hero-section"
-    >
-      <div className="hero-art">
-        <Image
-          src="/hero-banner.png"
-          alt=""
-          fill
-          sizes="100vw"
-          className="hero-image"
-          priority
-          placeholder="empty"
-          unoptimized
-        />
-        <div className="hero-scrim" />
-      </div>
+    <section className="hero-section">
+      <Image
+        src="/kravvy-hero-man-glitch.png"
+        alt=""
+        fill
+        sizes="100vw"
+        className="hero-bg-image"
+        priority
+        placeholder="empty"
+      />
+      <div className="hero-grain" aria-hidden="true" />
+      <div className="hero-scanlines" aria-hidden="true" />
 
-      {/* Content — bottom-left aligned */}
       <div className="hero-content container-k">
-        <div className="max-w-2xl">
-          {/* Preserve CTA placement after removing hero copy */}
-          <div className="hero-cta-spacer" aria-hidden="true" />
+        <div className="hero-copy">
+          <p className="hero-kicker"><span aria-hidden="true">////</span> New Drop</p>
+          <h1 className="hero-title">
+            <span>Own</span>
+            <span>Your</span>
+            <span>Vibe</span>
+          </h1>
+          <p className="hero-subcopy">
+            <span>Built different.</span>
+            <span>Made to stand out.</span>
+          </p>
 
-          <div className="flex flex-col sm:flex-row items-start gap-4 mt-8 animate-fade-in-up opacity-0 animate-delay-300">
-            <Link href="/shop" className="btn-primary text-base px-8 py-4">
-              Shop Now
-            </Link>
-            <Link href="/contact" className="btn-ghost text-base px-8 py-4">
-              Contact Us
-            </Link>
+          <div className="hero-drop-note" aria-hidden="true">
+            <span>
+              <strong>Limited Drop</strong>
+              <small>Unique Designs</small>
+            </span>
+            <span>
+              <strong>Premium Quality</strong>
+              <small>Built To Last</small>
+            </span>
+            <span>
+              <strong>Worldwide Shipping</strong>
+              <small>Fast & Reliable</small>
+            </span>
           </div>
-        </div>
 
-        {/* KRAVVY wordmark — bottom right on desktop */}
-        <div className="hidden lg:block absolute bottom-0 right-12" style={{ writingMode: "vertical-rl" }}>
-          <span
-            className="text-[80px] font-black tracking-tighter leading-none"
-            style={{
-              fontFamily: "var(--font-display)",
-              color: "rgba(255,255,255,0.04)",
-              userSelect: "none",
-            }}
-          >
-            KRAVVY
-          </span>
+          <Link href="/shop" className="hero-buy-button" aria-label="Shop all KRAVVY shirts">
+            <span>Buy Now</span>
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </section>
