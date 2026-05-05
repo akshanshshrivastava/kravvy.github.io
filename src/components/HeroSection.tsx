@@ -6,35 +6,27 @@ import Image from "next/image";
 export function HeroSection() {
   return (
     <section
-      className="relative flex items-end overflow-hidden"
-      style={{ minHeight: "100vh", paddingTop: "calc(var(--bar-height) + 80px)", paddingBottom: 80 }}
+      className="hero-section"
     >
-      {/* Banner: keep art crisp; only a light bottom scrim to blend into the next section + CTAs */}
-      <div className="absolute inset-0">
+      <div className="hero-art">
         <Image
           src="/hero-banner.png"
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-center"
+          className="hero-image"
           priority
-          quality={100}
           placeholder="empty"
+          unoptimized
         />
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(13,13,13,0) 0%, rgba(13,13,13,0) 50%, rgba(13,13,13,0.2) 78%, rgba(13,13,13,0.55) 100%)",
-          }}
-        />
+        <div className="hero-scrim" />
       </div>
 
       {/* Content — bottom-left aligned */}
-      <div className="relative z-10 container-k w-full">
+      <div className="hero-content container-k">
         <div className="max-w-2xl">
           {/* Preserve CTA placement after removing hero copy */}
-          <div className="h-[220px] sm:h-[250px]" aria-hidden="true" />
+          <div className="hero-cta-spacer" aria-hidden="true" />
 
           <div className="flex flex-col sm:flex-row items-start gap-4 mt-8 animate-fade-in-up opacity-0 animate-delay-300">
             <Link href="/shop" className="btn-primary text-base px-8 py-4">
